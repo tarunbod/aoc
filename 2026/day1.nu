@@ -1,10 +1,5 @@
 #!/usr/bin/env nu
 
-def main [] {
-  cat inputs/day1.txt | part1 | print;
-  cat inputs/day1.txt | part2 | print;
-}
-
 def part1 [] {
   lines
   | into int
@@ -12,7 +7,7 @@ def part1 [] {
   | sort-by count
   | last 3
   | get value
-  | reduce {|it,acc| $acc * $it }
+  | math product
 }
 
 def part2 [] {
@@ -22,5 +17,10 @@ def part2 [] {
   | sort-by count
   | first 3
   | get value
-  | reduce {|it,acc| $acc * $it }
+  | math product
+}
+
+def main [] {
+  cat inputs/day1.txt | part1 | print;
+  cat inputs/day1.txt | part2 | print;
 }
