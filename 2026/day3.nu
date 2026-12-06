@@ -2,11 +2,6 @@
 
 use std/util repeat
 
-def is-square [corners: list<list<int>>] {
-  let sorted = $corners | sort-by { first };
-  $sorted.0.0 == $sorted.1.0 and $sorted.0.1 == $sorted.2.1 and $sorted.2.0 == $sorted.3.0 and $sorted.1.1 == $sorted.3.1 and ($sorted.1.1 - $sorted.0.1) == ($sorted.2.0 - $sorted.0.0)
-}
-
 def part1 [] {
   let grid = lines | each { str trim | split chars };
   let len = $grid | length;
