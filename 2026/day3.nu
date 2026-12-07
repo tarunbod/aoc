@@ -23,7 +23,7 @@ def part1 [] {
   | each { |t|
     (($t.0 + 1)..<$len | zip ($t.1 | repeat $len))
     | zip ($t.0 | repeat $len | zip ($t.1 + 1)..<$len)
-    | each { append [[$in.0.0 $in.1.1]] | prepend [$t] }
+    | each { append [[$in.0.0 $in.1.1]] }
   }
   | flatten
   | where { all { $in in $trees } }
